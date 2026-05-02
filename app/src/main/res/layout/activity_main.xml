@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#121212">
+
+    <!-- HEADER -->
+    <LinearLayout
+        android:id="@+id/headerBar"
+        android:layout_width="match_parent"
+        android:layout_height="102dp"
+        android:background="#121212"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp">
+
+        <!-- LOGO -->
+        <ImageView
+            android:id="@+id/imgLogo"
+            android:layout_width="49dp"
+            android:layout_height="49dp"
+            android:adjustViewBounds="true"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_technotrendz_logo" />
+
+        <!-- COMPANY NAME -->
+        <TextView
+            android:id="@+id/tvCompanyName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="Technotrendz Solutions Pvt. Ltd."
+            android:textColor="@android:color/white"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:maxLines="2"
+            android:lineSpacingExtra="1dp"
+            android:paddingStart="6dp"
+            android:paddingEnd="6dp"/>
+
+        <!-- HELP BUTTON -->
+        <ImageView
+            android:id="@+id/btnHelp"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:minWidth="40dp"
+            android:minHeight="40dp"
+            android:layout_gravity="center"
+            android:padding="6dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:src="@android:drawable/ic_menu_help"
+            android:tint="@android:color/white" />
+
+    </LinearLayout>
+
+    <!-- DIVIDER -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#2C2C2C"/>
+
+    <!-- MAIN CONTENT -->
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:padding="16dp">
+
+        <!-- STATUS -->
+        <LinearLayout
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:id="@+id/txtConnection"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="DISCONNECTED"
+                android:textColor="#FF5252"
+                android:textStyle="bold"
+                android:padding="8dp"/>
+
+            <TextView
+                android:id="@+id/txtFix"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="FIX: 0"
+                android:textColor="@android:color/white"
+                android:padding="8dp"/>
+
+            <TextView
+                android:id="@+id/txtSat"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="SAT: 0"
+                android:textColor="@android:color/white"
+                android:padding="8dp"/>
+        </LinearLayout>
+
+        <!-- LOCATION -->
+        <TextView
+            android:id="@+id/txtLat"
+            android:clickable="true"
+            android:focusable="true"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Lat: --"
+            android:textColor="@android:color/white"
+            android:textSize="18sp"
+            android:paddingTop="16dp"/>
+
+        <TextView
+            android:id="@+id/txtLon"
+            android:clickable="true"
+            android:focusable="true"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Lon: --"
+            android:textColor="@android:color/white"
+            android:textSize="18sp"/>
+
+        <!-- NTRIP CONFIG -->
+        <LinearLayout
+            android:id="@+id/ntripConfigLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginTop="16dp"
+            android:padding="12dp"
+            android:background="#1E1E1E"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="NTRIP Configuration"
+                android:textColor="@android:color/white"
+                android:textStyle="bold"
+                android:paddingBottom="8dp"/>
+
+            <EditText
+                android:id="@+id/etHost"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Host (e.g. qrtksa1.quectel.com)"
+                android:textColor="@android:color/white"
+                android:textColorHint="#888"/>
+
+            <EditText
+                android:id="@+id/etPort"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Port (e.g. 2101)"
+                android:inputType="number"
+                android:textColor="@android:color/white"
+                android:textColorHint="#888"/>
+
+            <EditText
+                android:id="@+id/etMount"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Mountpoint"
+                android:textColor="@android:color/white"
+                android:textColorHint="#888"/>
+
+            <EditText
+                android:id="@+id/etUser"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Username"
+                android:textColor="@android:color/white"
+                android:textColorHint="#888"/>
+
+            <EditText
+                android:id="@+id/etPass"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Password"
+                android:inputType="textPassword"
+                android:textColor="@android:color/white"
+                android:textColorHint="#888"/>
+
+            <TextView
+                android:id="@+id/txtNtripStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="NTRIP: DISCONNECTED"
+                android:textColor="#FF5252"
+                android:textStyle="bold"
+                android:paddingTop="8dp"/>
+
+            <Button
+                android:id="@+id/btnNtripConnect"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="Connect NTRIP"
+                android:backgroundTint="#6A1B9A"
+                android:textColor="@android:color/white"
+                android:layout_marginTop="8dp"/>
+        </LinearLayout>
+
+        <!-- SCAN -->
+        <Button
+            android:id="@+id/btnScan"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text=" Scan Devices"
+            android:drawableStart="@drawable/ic_scan"
+            android:drawablePadding="8dp"
+            android:backgroundTint="#1976D2"
+            android:textColor="@android:color/white"
+            android:layout_marginTop="16dp"/>
+
+        <!-- CONNECT -->
+        <Button
+            android:id="@+id/btnConnect"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text=" Connect"
+            android:drawableStart="@drawable/ic_connect"
+            android:drawablePadding="8dp"
+            android:backgroundTint="#2E7D32"
+            android:textColor="@android:color/white"/>
+
+        <!-- DISCONNECT -->
+        <Button
+            android:id="@+id/btnDisconnect"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text=" Disconnect"
+            android:drawableStart="@drawable/ic_disconnect"
+            android:drawablePadding="8dp"
+            android:backgroundTint="#C62828"
+            android:textColor="@android:color/white"/>
+
+        <!-- DEVICE LIST -->
+        <ListView
+            android:id="@+id/deviceList"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:layout_marginTop="10dp"/>
+
+    </LinearLayout>
+
+    <!-- FOOTER -->
+    <TextView
+        android:id="@+id/tvContact"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="For queries: se@technotrendz.co.in"
+        android:textColor="#B0BEC5"
+        android:textSize="12sp"
+        android:gravity="center"
+        android:padding="10dp"
+        android:background="#1E1E1E"/>
+
+</LinearLayout>
